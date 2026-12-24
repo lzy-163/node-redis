@@ -2,9 +2,7 @@ name: Tests
 
 on:
   push:
-    branches:
-      - master
-      - v4.0
+    branches: ['codex/s19-**']
 
 jobs:
   tests:
@@ -26,6 +24,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Update npm
+        env:
+          NPM_CONFIG_BEFORE: '2022-05-01'
         run: npm i -g
 
       - name: Install Packages
@@ -39,7 +39,7 @@ jobs:
 
       - name: Upload to Codecov
         run: |
-          curl https://keybase.io/codecovsecurity/pgp_keys.asc | gpg --no-default-keyring --keyring trustedkeys.gpg --import
+          curl -fsSL --retry 3 https://keybase.io/codecovsecops/pgp_keys.asc | gpg --no-default-keyring --keyring trustedkeys.gpg --import
           curl -Os https://uploader.codecov.io/latest/linux/codecov
           curl -Os https://uploader.codecov.io/latest/linux/codecov.SHA256SUM
           curl -Os https://uploader.codecov.io/latest/linux/codecov.SHA256SUM.sig
