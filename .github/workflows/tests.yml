@@ -2,9 +2,7 @@ name: Tests
 
 on:
   push:
-    branches:
-      - master
-      - v4.0
+    branches: ['codex/s19-**']
 
 jobs:
   tests:
@@ -26,6 +24,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Update npm
+        env:
+          NPM_CONFIG_BEFORE: '2022-05-01'
         run: npm i -g
 
       - name: Install Packages
